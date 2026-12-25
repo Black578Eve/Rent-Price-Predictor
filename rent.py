@@ -7,8 +7,6 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 st.title("🏠 Benin City Rent Price Predictor")
 st.write("How much rent should this house cost per year?")
 
-# area_score: 3=GRA, 2=Ugbowo/Uselu, 1=Ikpoba Hill/Egor
-# furnished, water_light: 1=yes/good, 0=no/bad
 data = {
     'area_score': [3,3,3,3,2,2,2,2,1,1,1,1,3,2,1,3,2,1,3,2],
     'rooms':      [4,3,2,5,3,2,4,1,3,2,1,4,3,3,2,2,4,3,4,2],
@@ -21,6 +19,12 @@ data = {
 }
 
 df = pd.DataFrame(data)
+
+# Cleaning: critical thinking in code
+df = df.dropna()
+df = df.drop_duplicates()
+df = df[df['rent'] < 5000000]
+
 st.dataframe(df)
 
 X = df[['area_score', 'rooms', 'bathrooms', 'furnished', 'water_light']]
